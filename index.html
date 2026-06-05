@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Modern Todo App</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI,Tahoma,Geneva,Verdana,sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:700px;
+    background:#fff;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.2);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:20px;
+    color:#333;
+}
+
+.todo-input{
+    display:flex;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.todo-input input{
+    flex:1;
+    padding:14px;
+    border:2px solid #ddd;
+    border-radius:10px;
+    outline:none;
+    font-size:16px;
+}
+
+.todo-input input:focus{
+    border-color:#667eea;
+}
+
+.todo-input button{
+    padding:14px 25px;
+    border:none;
+    border-radius:10px;
+    background:#667eea;
+    color:#fff;
+    cursor:pointer;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.todo-input button:hover{
+    background:#4f5bd5;
+}
+
+.todo-list{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.todo-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px;
+    background:#f8f9ff;
+    border-radius:12px;
+    border:1px solid #e5e7eb;
+    animation:fadeIn .3s ease;
+}
+
+.todo-left{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.todo-left input{
+    width:18px;
+    height:18px;
+}
+
+.todo-left span{
+    font-size:16px;
+}
+
+.completed{
+    text-decoration:line-through;
+    color:#888;
+}
+
+.actions{
+    display:flex;
+    gap:15px;
+}
+
+.actions i{
+    cursor:pointer;
+    font-size:18px;
+    transition:.3s;
+}
+
+.actions i:hover{
+    transform:scale(1.2);
+}
+
+.fa-pen{
+    color:#f59e0b;
+}
+
+.fa-trash{
+    color:#ef4444;
+}
+
+.loader{
+    text-align:center;
+    padding:15px;
+    color:#666;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(10px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@media(max-width:600px){
+
+    .todo-input{
+        flex-direction:column;
+    }
+
+    .todo-input button{
+        width:100%;
+    }
+
+    .todo-item{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:15px;
+    }
+
+    .actions{
+        width:100%;
+        justify-content:flex-end;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>📝 Supabase Todo App</h1>
+
+    <div class="todo-input">
+        <input
+            type="text"
+            id="todoInput"
+            placeholder="Enter your todo..."
+        >
+        <button onclick="addTodo()">
+            Add Todo
+        </button>
+    </div>
+
+    <div id="todoList" class="todo-list">
+        <div class="loader">Loading...</div>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
